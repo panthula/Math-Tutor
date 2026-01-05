@@ -1,0 +1,574 @@
+/* ==================== Global Styles ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ==================== Background Animation ==================== */
+.background-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==================== Main Container ==================== */
+.container {
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== Screen Management ==================== */
+.screen {
+    display: none;
+    animation: fadeIn 0.4s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==================== Headers ==================== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ==================== Sections ==================== */
+.section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+    color: #667eea;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ==================== Table Selection ==================== */
+.table-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.table-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 12px;
+    padding: 10px;
+}
+
+.table-checkbox {
+    position: relative;
+}
+
+.table-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.table-checkbox label {
+    display: block;
+    background: white;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #666;
+}
+
+.table-checkbox label:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.table-checkbox input[type="checkbox"]:checked + label {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ==================== Question Count Input ==================== */
+.question-input-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#questionCount {
+    width: 120px;
+    padding: 15px;
+    font-size: 1.5em;
+    text-align: center;
+    border: 3px solid #667eea;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #667eea;
+    transition: all 0.3s ease;
+}
+
+#questionCount:focus {
+    outline: none;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    transform: scale(1.05);
+}
+
+.input-label {
+    font-size: 1.2em;
+    color: #666;
+    font-weight: 500;
+}
+
+/* ==================== Buttons ==================== */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-large {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 30px auto;
+    padding: 20px;
+    font-size: 1.3em;
+}
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==================== Quiz Screen ==================== */
+.quiz-header {
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.progress-bar {
+    height: 15px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+.quiz-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+.question-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+.question-card.correct {
+    animation: correctFlash 0.6s ease;
+}
+
+.question-card.wrong {
+    animation: wrongFlash 0.6s ease;
+}
+
+@keyframes correctFlash {
+    0%, 100% { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+    50% { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); transform: scale(1.02); }
+}
+
+@keyframes wrongFlash {
+    0%, 100% { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+    50% { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%); transform: scale(1.02); }
+}
+
+.question-text {
+    font-size: 3em;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.answer-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#answerInput {
+    width: 150px;
+    padding: 20px;
+    font-size: 2em;
+    text-align: center;
+    border: 3px solid #667eea;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #667eea;
+    transition: all 0.3s ease;
+}
+
+#answerInput:focus {
+    outline: none;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    transform: scale(1.05);
+}
+
+.feedback-message {
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    min-height: 30px;
+    transition: all 0.3s ease;
+}
+
+.feedback-message.correct {
+    color: #22c55e;
+    animation: bounceIn 0.5s ease;
+}
+
+.feedback-message.wrong {
+    color: #dc2626;
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ==================== Summary Screen ==================== */
+.summary-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.score-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.score-emoji {
+    font-size: 5em;
+    margin-bottom: 20px;
+    animation: rotateIn 0.8s ease;
+}
+
+@keyframes rotateIn {
+    0% { transform: rotate(-360deg) scale(0); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+.score-main {
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.score-percentage {
+    font-size: 2em;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.score-message {
+    font-size: 1.5em;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+/* ==================== Review Table ==================== */
+.review-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-filter {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filter:hover {
+    background: #667eea;
+    color: white;
+}
+
+.btn-filter.active {
+    background: #667eea;
+    color: white;
+}
+
+.review-table-container {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.review-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.review-table th {
+    padding: 15px;
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.review-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.review-table tbody tr:hover {
+    background: #f5f7fa;
+}
+
+.review-table tbody tr.correct {
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.review-table tbody tr.wrong {
+    background: rgba(248, 113, 113, 0.1);
+}
+
+.review-table tbody tr.hidden {
+    display: none;
+}
+
+.result-icon {
+    font-size: 1.5em;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ==================== Confetti ==================== */
+#confettiContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #667eea;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 2em;
+    }
+
+    .question-text {
+        font-size: 2em;
+    }
+
+    #answerInput {
+        font-size: 1.5em;
+    }
+
+    .table-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 8px;
+    }
+
+    .table-checkbox label {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    .score-emoji {
+        font-size: 3em;
+    }
+
+    .score-main {
+        font-size: 2em;
+    }
+
+    .score-percentage {
+        font-size: 1.5em;
+    }
+
+    .score-message {
+        font-size: 1.2em;
+    }
+}
+
+/* ==================== Utility Classes ==================== */
+.hidden {
+    display: none !important;
+}
+
+
+

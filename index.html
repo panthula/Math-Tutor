@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Tables Practice - Fun Learning!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animation Elements -->
+    <div class="background-stars"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Setup Screen -->
+        <div id="setupScreen" class="screen active">
+            <div class="header">
+                <h1>🌟 Math Tables Practice 🌟</h1>
+                <p class="subtitle">Let's make multiplication fun!</p>
+            </div>
+
+            <div class="setup-content">
+                <!-- Table Selection -->
+                <div class="section">
+                    <h2>📚 Choose Your Tables</h2>
+                    <div class="table-controls">
+                        <button class="btn-secondary" onclick="selectAllTables()">Select All</button>
+                        <button class="btn-secondary" onclick="clearAllTables()">Clear All</button>
+                        <button class="btn-secondary" onclick="selectRange()">Select Range</button>
+                    </div>
+                    <div class="table-grid" id="tableGrid">
+                        <!-- Tables 1-20 will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Question Count -->
+                <div class="section">
+                    <h2>🎯 How Many Questions?</h2>
+                    <div class="question-input-container">
+                        <input type="number" id="questionCount" min="1" max="100" value="10" />
+                        <span class="input-label">questions (1-100)</span>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button class="btn-primary btn-large" onclick="startQuiz()">
+                    🚀 Start Quiz!
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="questionProgress">Question 1 of 10</span>
+                    <span id="currentScore">Score: 0/0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-card" id="questionCard">
+                    <div class="question-text" id="questionText">8 × 7 = ?</div>
+                    <div class="answer-container">
+                        <input 
+                            type="number" 
+                            id="answerInput" 
+                            placeholder="Your answer"
+                            onkeypress="handleEnterKey(event)"
+                        />
+                        <button class="btn-primary" onclick="checkAnswer()">
+                            ✓ Submit
+                        </button>
+                    </div>
+                    <div id="feedbackMessage" class="feedback-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Screen -->
+        <div id="summaryScreen" class="screen">
+            <div class="header">
+                <h1>🎊 Quiz Complete! 🎊</h1>
+            </div>
+
+            <div class="summary-content">
+                <!-- Score Card -->
+                <div class="score-card">
+                    <div class="score-emoji" id="scoreEmoji">🌟</div>
+                    <div class="score-main" id="scoreMain">10/10</div>
+                    <div class="score-percentage" id="scorePercentage">100%</div>
+                    <div class="score-message" id="scoreMessage">Perfect score! Outstanding work!</div>
+                </div>
+
+                <!-- Detailed Review -->
+                <div class="section">
+                    <h2>📋 Detailed Review</h2>
+                    <div class="review-controls">
+                        <button class="btn-filter active" onclick="filterReview('all')">All</button>
+                        <button class="btn-filter" onclick="filterReview('correct')">✓ Correct</button>
+                        <button class="btn-filter" onclick="filterReview('wrong')">✗ Wrong</button>
+                    </div>
+                    <div class="review-table-container">
+                        <table class="review-table" id="reviewTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Question</th>
+                                    <th>Your Answer</th>
+                                    <th>Correct Answer</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reviewTableBody">
+                                <!-- Review rows will be added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary btn-large" onclick="playAgain()">
+                        🔄 Play Again
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
